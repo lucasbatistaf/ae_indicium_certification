@@ -6,7 +6,7 @@ sources:
     schema: ae_indicium
     tables:
       - name: address
-        description: Table containing address details
+        description: Table containing location details
       - name: country_region
         description: Table containing country regions details
       - name: state_province

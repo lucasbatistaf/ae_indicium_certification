@@ -38,8 +38,8 @@ models:
                 to: ref('dim_customers')
                 field: surrogate_key
 
-      - name: address_id
-        description: Address id for each order in the fact table
+      - name: location_id
+        description: Location id for each order in the fact table
         data_tests:
           - not_null
           - relationships:

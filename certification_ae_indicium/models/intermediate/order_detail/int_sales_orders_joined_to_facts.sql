@@ -10,7 +10,7 @@ with
         select
             order_id
             , product_id
-            , order_qty
+            , quantity
             , unit_price
             , unit_discount
         from {{ ref('stg_order_detail__sales_order_detail') }}
@@ -19,7 +19,7 @@ with
         select
             order_id
             , customer_id
-            , address_id
+            , location_id
             , replace(order_date, '-','') as date_id
         from {{ ref('stg_order_detail__sales_order_header') }}
     )
@@ -29,9 +29,9 @@ select
     , sd.product_id
     , sd.order_id
     , sh.customer_id
-    , sh.address_id
+    , sh.location_id
     , sh.date_id
-    , sd.order_qty
+    , sd.quantity
     , sd.unit_price
     , sd.unit_discount
 from sales_detail as sd

@@ -18,10 +18,10 @@ models:
           - not_null
 
       - name: city_name
-        description: City name for each address
+        description: City name for each location
 
       - name: state_province_name
-        description: State/Province name for each address
+        description: State/Province name for each location
 
       - name: country_name
-        description: Country name for each address
+        description: Country name for each location

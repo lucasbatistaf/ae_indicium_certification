@@ -11,8 +11,8 @@ models:
         description: Customer id.
         data_tests:
           - not_null
-      - name: address_id
-        description: Address id.
+      - name: location_id
+        description: location id.
         data_tests:
           - not_null
       - name: credit_card_id

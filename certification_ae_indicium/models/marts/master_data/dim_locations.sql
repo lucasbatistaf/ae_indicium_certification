@@ -1,14 +1,14 @@
 {{ 
 config(
     tags=['marts', 'dimension', 'location'],
-    unique_key='address_id'
+    unique_key='location_id'
 ) 
 }}
 
 with
     cities as (
         select
-            address_id
+            location_id
             , city_name
             , state_province_id
         from {{ ref('stg_location__address') }}
@@ -25,8 +25,8 @@ with
     )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['ci.address_id']) }} as surrogate_key
-    , ci.address_id as location_id
+    {{ dbt_utils.generate_surrogate_key(['ci.location_id']) }} as surrogate_key
+    , ci.location_id as location_id
     , ci.city_name as city_name
     , st.state_province_name as state_province_name
     , co.country_name as country_name

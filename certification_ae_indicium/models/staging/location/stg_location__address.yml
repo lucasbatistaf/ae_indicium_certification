@@ -2,16 +2,16 @@ models:
   - name: stg_location__address
     description: Addresses data, one row per customer.
     columns:
-      - name: address_id
-        description: The unique key for each address.
+      - name: location_id
+        description: The unique key for each location.
         data_tests:
           - not_null
           - unique
       - name: city_name
-        description: The city for each address.
+        description: The city for each location.
         data_tests:
           - not_null
       - name: state_province_id
-        description: The state province id for each address.
+        description: The state province id for each location.
         data_tests:
           - not_null

@@ -14,12 +14,12 @@ with
 select
     {{ dbt_utils.generate_surrogate_key(['date_id']) }} as surrogate_key
     , date_id
-    , dates
-    , days
-    , months
-    , monthnames
-    , years
-    , quarters
-    , semesters
-    , weekdays
+    , date::date
+    , day
+    , month
+    , month_name
+    , year
+    , quarter
+    , semester
+    , weekday
 from dates

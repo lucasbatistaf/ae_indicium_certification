@@ -10,7 +10,7 @@ with
         select
             `Salesorderheader.Salesorderid`::string as order_id
             , `Salesorderheader.Customerid`::string as customer_id
-            , `Salesorderheader.Shiptoaddressid`::string as address_id
+            , `Salesorderheader.Shiptoaddressid`::string as location_id
             , `Salesorderheader.Creditcardid`::string as credit_card_id
             , `Salesorderheader.Salesordernumber` as order_number
             , `Salesorderheader.Status`::string as order_status
