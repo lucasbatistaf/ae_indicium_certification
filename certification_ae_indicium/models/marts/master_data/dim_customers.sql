@@ -22,7 +22,7 @@ with
     )
 
 select
-    md5(cu.customer_id || pe.person_type) as surrogate_key
+    {{ dbt_utils.generate_surrogate_key(['cu.customer_id', 'pe.person_type']) }} as surrogate_key
     , cu.customer_id
     , pe.person_type
     , pe.person_id

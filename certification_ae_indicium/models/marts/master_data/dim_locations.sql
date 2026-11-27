@@ -25,7 +25,7 @@ with
     )
 
 select
-    md5(ci.address_id) as surrogate_key
+    {{ dbt_utils.generate_surrogate_key(['ci.address_id']) }} as surrogate_key
     , ci.address_id as address_id
     , ci.city_name as city_name
     , st.state_province_name as state_province_name

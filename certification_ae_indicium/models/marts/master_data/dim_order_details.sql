@@ -20,7 +20,7 @@ with
     )
 
 select
-    md5(he.order_id) as surrogate_key
+    {{ dbt_utils.generate_surrogate_key(['he.order_id']) }} as surrogate_key
     , he.order_id
     , case 
             when he.order_status = 1 then 'In process'

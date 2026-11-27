@@ -25,7 +25,7 @@ with
     )
     
 select
-    md5(sd.product_id || sd.order_id) as surrogate_key
+    {{ dbt_utils.generate_surrogate_key(['sd.product_id', 'sd.order_id']) }} as surrogate_key
     , sd.product_id
     , sd.order_id
     , sh.customer_id

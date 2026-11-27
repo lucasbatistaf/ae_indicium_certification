@@ -12,7 +12,7 @@ with
     )
 
 select
-    md5(date_id) as surrogate_key
+    {{ dbt_utils.generate_surrogate_key(['date_id']) }} as surrogate_key
     , date_id
     , dates
     , days
