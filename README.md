@@ -1,1 +1,0 @@
-# ae_indicium_certification
