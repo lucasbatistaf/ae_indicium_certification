@@ -8,11 +8,11 @@ config(
 with 
     source as (
         select
-            "Person.Businessentityid" as person_id
-            , "Person.Persontype" as person_type
-            , COALESCE("Person.Firstname" || ' ' || "Person.Lastname", 'No name') as person_name
-        from {{ source('customer', 'person') }}
-        where "Person.Persontype" IN ('IN', 'SC')
+            `Person.Businessentityid`::string as person_id
+            , `Person.Persontype` as person_type
+            , COALESCE(`Person.Firstname` || ' ' || `Person.Lastname`, 'No name') as person_name
+        from {{ source('ae_indicium', 'person') }}
+        where `Person.Persontype` IN ('IN', 'SC')
     )
 
 select *

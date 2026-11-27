@@ -1,9 +1,9 @@
 version: 2
 
 sources:
-  - name: product
-    database: ae_indicium
-    schema: product
+  - name: ae_indicium
+    database: workspace
+    schema: ae_indicium
     tables:
       - name: product
         description: Products information

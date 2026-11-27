@@ -8,10 +8,10 @@ config(
 with 
     source as (
         select
-            "Customer.Customerid" as customer_id
-            , "Customer.Personid" as person_id
-            , "Customer.Storeid" as store_id
-        from {{ source('customer', 'customer') }}
+            `Customer.Customerid`::string as customer_id
+            , `Customer.Personid`::string as person_id
+            , `Customer.Storeid`::string as store_id
+        from {{ source('ae_indicium', 'customer') }}
     )
 
 select *

@@ -8,9 +8,9 @@ config(
 with 
     source as (
         select
-            "Creditcard.Creditcardid" as credit_card_id
-            , coalesce("Creditcard.Cardtype", 'No Credit Card') as credit_card_type
-        from {{ source('orderdetail', 'creditcard') }}
+            `Creditcard.Creditcardid`::string as credit_card_id
+            , coalesce(`Creditcard.Cardtype`, 'No Credit Card') as credit_card_type
+        from {{ source('ae_indicium', 'credit_card') }}
     )
 
 select *

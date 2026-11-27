@@ -8,10 +8,10 @@ config(
 with 
     source as (
         select
-            "Product.Productid" as product_id
-            , "Product.Name" as product_name
-            , "Product.Productnumber" as product_number
-        from {{ source('product', 'product') }}
+            `Product.Productid`::string as product_id
+            , `Product.Name` as product_name
+            , `Product.Productnumber` as product_number
+        from {{ source('ae_indicium', 'product') }}
     )
 
 select *

@@ -8,9 +8,9 @@ config(
 with 
     source as (
         select
-            "Salesorderheadersalesreason.Salesorderid" as order_id
-	        , "Salesorderheadersalesreason.Salesreasonid" as reason_id
-        from {{ source('orderdetail', 'salesorderheadersalesreason') }}
+            `Salesorderheadersalesreason.Salesorderid`::string as order_id
+	        , `Salesorderheadersalesreason.Salesreasonid`::string as reason_id
+        from {{ source('ae_indicium', 'sales_order_header_sales_reason') }}
     )
 
 select

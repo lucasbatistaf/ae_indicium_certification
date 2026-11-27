@@ -8,9 +8,9 @@ config(
 with 
     source as (
         select
-            "Store.Businessentityid" as store_id
-            , "Store.Name" as store_name
-        from {{ source('customer', 'store') }}
+            `Store.Businessentityid`::string as store_id
+            , `Store.Name` as store_name
+        from {{ source('ae_indicium', 'store') }}
     )
 
 select *

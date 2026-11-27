@@ -8,10 +8,10 @@ config(
 with 
     source as (
         select
-            "Stateprovince.Stateorovinceid" as state_province_id
-            , "Stateprovince.Name" as state_province_name
-            , "Stateprovince.Countryregioncode" as country_region_id
-        from {{ source('location', 'stateprovince') }}
+            `Stateprovince.Stateorovinceid`::string as state_province_id
+            , `Stateprovince.Name` as state_province_name
+            , `Stateprovince.Countryregioncode`::string as country_region_id
+        from {{ source('ae_indicium', 'state_province') }}
     )
 
 select *

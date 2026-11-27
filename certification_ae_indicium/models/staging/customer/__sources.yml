@@ -1,8 +1,9 @@
 version: 2
 
 sources:
-  - name: customer
-    database: ae_indicium
+  - name: ae_indicium
+    database: workspace
+    schema: ae_indicium
     tables:
       - name: customer
         description: Customer information

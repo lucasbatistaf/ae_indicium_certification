@@ -8,9 +8,9 @@ config(
 with 
     source as (
         select
-            "Countryregion.Countryregioncode" as country_region_id
-            , "Countryregion.Name" as country_name
-        from {{ source('location', 'countryregion') }}
+            `Countryregion.Countryregioncode`::string as country_region_id
+            , `Countryregion.Name` as country_name
+        from {{ source('ae_indicium', 'country_region') }}
     )
 
 select *
