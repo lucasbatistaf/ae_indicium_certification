@@ -56,7 +56,7 @@ models:
                 to: ref('dim_dates')
                 field: surrogate_key
 
-      - name: order_qty
+      - name: quantity
         description: Order quantity for each product in the order
         data_tests:
           - dbt_utils.expression_is_true:

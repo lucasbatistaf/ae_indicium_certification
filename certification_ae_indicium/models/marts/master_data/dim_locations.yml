@@ -11,7 +11,7 @@ models:
           - unique
           - not_null
 
-      - name: address_id
+      - name: location_id
         description: Primary key for location table
         data_tests:
           - unique

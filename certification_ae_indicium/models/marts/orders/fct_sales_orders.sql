@@ -61,14 +61,14 @@ select
     , pr.surrogate_key as product_id
     , od.surrogate_key as order_id
     , cu.surrogate_key as customer_id
-    , lo.surrogate_key as address_id
+    , lo.surrogate_key as location_id
     , dt.surrogate_key as date_id
-    , so.order_qty as order_qty
+    , so.order_qty as quantity
     , so.unit_price as unit_price
     , so.unit_discount as unit_discount
 from int_sales_orders as so
 left join dim_customers as cu on so.customer_id = cu.customer_id
 left join dim_dates as dt on so.date_id = dt.date_id
-left join dim_locations as lo on so.address_id = lo.address_id
+left join dim_locations as lo on so.address_id = lo.location_id
 left join dim_order_detail as od on so.order_id = od.order_id
 left join dim_products as pr on so.product_id = pr.product_id

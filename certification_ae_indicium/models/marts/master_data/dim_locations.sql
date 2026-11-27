@@ -26,7 +26,7 @@ with
 
 select
     {{ dbt_utils.generate_surrogate_key(['ci.address_id']) }} as surrogate_key
-    , ci.address_id as address_id
+    , ci.address_id as location_id
     , ci.city_name as city_name
     , st.state_province_name as state_province_name
     , co.country_name as country_name
