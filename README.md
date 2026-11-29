@@ -101,8 +101,6 @@ Question 6
     - ProductQuantity
     - ProductPrice
     - ProductDiscount
-    - Status (Order current status. 1 = In process; 2 = Approved; 3 = Backordered; 4 = Rejected; 5 = Shipped; 6 = Cancelled)
-    - PersonType (Primary type of person: SC = Store Contact, IN = Individual (retail) customer, SP = Sales person, EM = Employee (non-sales), VC = Vendor contact, GC = General contact)
 
 
 ### dbt Modeling
