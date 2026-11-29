@@ -9,7 +9,7 @@
 - [Dashboard link](https://datastudio.google.com/s/mBAgZkB8E2g)
 
 #### Video demonstration
-- [Video link]()
+- [Video link](https://youtu.be/378qpN-AScw)
 
 #### Project Questions
 Question 1
