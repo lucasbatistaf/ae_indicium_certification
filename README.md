@@ -96,7 +96,6 @@ Question 6
     - CustomerID
     - SaleReasonID
     - AddressID
-    - CreditCardTypeID
     - DateID
     - ProductQuantity
     - ProductPrice
@@ -126,6 +125,7 @@ Question 6
 #### Intermediate - Silver Layer
 - Order
     - Cross joined to reasons
+    - Sales orders joined to facts
 
 #### Marts - Gold layer
 
