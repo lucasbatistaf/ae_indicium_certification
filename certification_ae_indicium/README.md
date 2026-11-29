@@ -1,37 +1,43 @@
-## Business Rules
+# KPIs, justification and arguments for the Commercial Director
 
-### Scope and grain
-- Business process: sales orders of a bike shop retail company (Adventure Works), using only the `adventure_works` schema.
-- Grain of the fact table: **one row per product per order**.
-- The presentation view `orders_by_product` keeps the same grain as the fact table (same number of rows as `fct_sales_orders`).
+## 1. Proposed KPIs
 
-### Metric definitions
+| KPI | Definition | Why it matters | Source (staging) |
+|---|---|---|---|
+| **Net revenue** | `unit_price * quantity * (1 - unit_discount)` | The main result of the commercial area: what the company actually earns after discounts. | `stg_sales_order_detail` |
+| **Gross revenue** | `unit_price * quantity` | Shows the sales potential before discounts and is the base to measure how much discounts cost. | `stg_sales_order_detail` |
+| **Discount rate** | `1 - net revenue / gross revenue` | Tells whether growth is being bought with discounts and whether margin is at risk. | `stg_sales_order_detail` |
+| **Number of orders** | Distinct `order_id` | Measures sales volume and customer activity, independent of order size. | `stg_sales_order_header` |
+| **Units sold** | `sum(quantity)` | Shows demand per product, useful for stock and production planning. | `stg_sales_order_detail` |
+| **Average order value (AOV)** | Net revenue / number of orders in the period | Shows how much each order is worth. It separates "selling more orders" from "selling bigger orders". | `stg_sales_order_header`, `stg_sales_order_detail` |
+| **Revenue by month and year** | Net revenue grouped by date | Shows growth, seasonality and the best moments for campaigns. | `stg_sales_order_header` |
+| **Top 10 customers by revenue** | Net revenue per customer, ranked | Shows how dependent the business is on a few customers and who deserves a retention plan. | `stg_customer`, `stg_person`, `stg_store` |
+| **Top 5 cities / markets** | Net revenue per city, state and country | Shows where to focus sales effort and where there is room to grow. | `stg_address`, `stg_state_province`, `stg_country_region` |
+| **Sales under promotion** | Units and revenue where the sales reason is "Promotion" | Measures whether promotions move products and which ones respond best. | `stg_sales_reason`, `stg_sales_order_header_sales_reason` |
+| **Payment mix** | Orders and revenue by credit card type | Helps negotiate payment fees and plan payment partnerships. | `stg_credit_card` |
+| **Order status mix** | Share of orders per status (shipped, cancelled, rejected...) | A high share of cancelled or rejected orders is lost revenue and a signal of process problems. | `stg_sales_order_header` |
 
-| Metric | Rule |
-|---|---|
-| Gross revenue (`total_price`) | `round(unit_price * quantity, 2)` |
-| Net revenue (`total_price_discount`) | `round(total_price * (1 - unit_discount), 2)` |
-| Discount rate | `1 - net revenue / gross revenue` |
-| Number of orders | Count of **distinct** `order_id` (an order with several products counts once) |
-| Quantity purchased | Sum of `quantity` |
-| Average order value (AOV) | `(gross revenue - product discounts) / number of orders` in the analysis period, which equals net revenue divided by distinct orders |
+## 2. Why these indicators and not others
 
-### Rules for the data
-- `unit_discount` is a fraction between 0 and 1 (0.10 means 10%).
-- Order status codes: 1 = In process, 2 = Approved, 3 = Backordered, 4 = Rejected, 5 = Shipped, 6 = Cancelled. _(State here whether cancelled and rejected orders are included in the revenue figures.)_
-- Person type codes: SC = Store Contact, IN = Individual (retail) customer, SP = Sales person, EM = Employee (non-sales), VC = Vendor contact, GC = General contact.
-- Credit card type and sales reason can be empty, because not every order was paid by card or has a registered reason.
-- Surrogate keys in the dimensions are generated with `dbt_utils.generate_surrogate_key`, using the same columns in the dimension and in the fact table.
+- They all come from the order, which is the business process modeled (orders of a bike shop retail company), so every number can be traced to the fact table.
+- They answer the questions the Commercial Director has to decide on: what to sell, to whom, where, when and at what discount.
+- They are simple to explain. A director without a data background can read "orders", "units" and "average order value" without a glossary.
+- They can be sliced by the same dimensions (product, customer, location, date, order details), so one dashboard serves many questions.
 
-### Reading the numbers
-- Distinct order counts **do not add up** across products: an order with two products counts once in each product.
-- If an order has more than one sales reason, its value appears under each reason, so values by sales reason do not add up to the total. _(Confirm how your `Cross joined to reasons` intermediate model treats this.)_
-- AOV by product is the average value of that product per order that contains it, not the full order value.
-- Rankings by AOV should ignore products with very few orders, since a small sample distorts the ranking.
+## 3. Arguments for a data-driven culture
 
-### Data quality (dbt tests)
-- Source tests on the `adventure_works` tables.
-- `unique` and `not_null` tests on the primary key of every dimension and of the fact table.
-- `relationships` tests between the fact table foreign keys and the dimensions.
-- Tests on calculated fields: `total_price >= 0`, `total_price_discount >= 0` and `total_price_discount <= total_price`.
-- Row count of `orders_by_product` equal to `fct_sales_orders`.
+1. **Decisions today rely on opinion; the data already exists.** Every order is already recorded. The only missing step is turning it into answers, and this dashboard does that in seconds, not in spreadsheets sent by email.
+2. **One source of truth.** With the metrics defined once in dbt, "revenue" and "average order value" mean the same thing for sales, finance and the director. Fewer meetings are spent discussing whose number is right.
+3. **Problems become visible early.** A drop in AOV, a rise in the discount rate or more cancelled orders shows up in the dashboard in the same week, not at the end of the quarter.
+4. **Focus where money is.** Rankings of products, customers and cities show where a small effort has a large return, such as protecting the top customers or repeating what works in promotions.
+5. **Tests protect the numbers.** Automated dbt tests check keys, relationships and calculated values, so the director can trust the dashboard without checking the data manually.
+6. **Low cost to start.** The project uses a free-tier warehouse and a free BI tool, so the first step requires no large investment, and it can grow in steps (more KPIs, more areas).
+
+## 4. Recommendations
+
+
+| Finding (with number) | Recommended action | Metric to follow |
+|---|---|---|
+| Top 10 Customers: Roger Harui, Andrew Dixon, Reuben D'sa, Robert Vessa, Ryan Calafato, Joseph Castellucio, Kirk DeGrasse, Lindsey Camacho, Robin McGuigan, Stacey Cereghino | Create a key account plan with periodic contact | Revenue and orders of the top 10 |
+| Montain-200 Black, 42 | Plan the next campaign around it and test a smaller discount | Units under promotion, discount rate |
+| United States has the highest AOV | Concentrate sales effort and stock there | AOV by country |
