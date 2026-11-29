@@ -6,14 +6,14 @@
 
 #### BI dashboard
 
-- (Dashboard link)[]
+- [Dashboard link](https://datastudio.google.com/s/mBAgZkB8E2g)
 
 #### Video demonstration
-- (Video link)[]
+- [Video link]()
 
 #### Project Questions
 Question 1
- - What is the number of orders, quantity purchased, total value negotiated per  product, card type, reason for sale, sale date, customer, status, city, state and country?
+ - What is the number of orders, quantity purchased, total value negotiated per product, card type, reason for sale, sale date, customer, status, city, state and country?
 
 Question 2
 - Which products have the highest ticket per month, year, city, state and country?
@@ -35,18 +35,18 @@ Question 6
 ## Data Modeling
 
 ### Defining the Business Process
-- Orders from retail 
+- Orders from a bike shop retail company
 
 ### Defining Grain of the Fact Table
 - One row per Product per Order
 
 ### Identifying the dimensions
-- Order Detail (SalesOrderHeader, SalesOrderDetail)
-- Product (Product)
-- Customer (Person, Store, Customer)
+- Order Details (SalesOrderHeader, SalesOrderDetail)
+- Products (Product)
+- Customers (Person, Store, Customer)
 - Sales (SalesOrderHeaderSalesReason, SalesReason, CreditCard)
-- Location (Address, StateProvince, CountryRegion)
-- Date (month, year)
+- Locations (Address, StateProvince, CountryRegion)
+- Dates
 
 ### Identifying the facts
 
