@@ -1,6 +1,7 @@
 {{ 
 config(
     tags=['marts', 'presentation', 'orders_by_product'],
+    materialized='materialized_view',
     unique_key='order_id'
 ) 
 }}  

@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: orders_by_product   # must match the .sql file name of the model
+    description: >
+      Gold presentation layer (materialized view) with sales orders by product.
+      One row per sales order line (order x product), built from fct_sales_orders
+      enriched with the order, product, customer, location and date dimensions.
+      Intended for dashboards (Looker Studio) and ad hoc analysis.
+    config:
+      tags: ['marts', 'presentation', 'orders_by_product']
+
+    data_tests:
+      - dbt_utils.equal_rowcount:
+          arguments:
+            compare_model: ref('fct_sales_orders')
+
+    columns:
+      - name: date
+        description: Order date, coming from dim_dates.
+
+      - name: order_id
+        description: >
+          Sales order identifier. Not unique in this table, since an order can
+          have several products (one row per order line).
+
+      - name: order_status
+        description: Status of the order (for example shipped, cancelled), from dim_order_details.
+
+      - name: product_name
+        description: Name of the product sold, from dim_products.
+
+      - name: customer_name
+        description: Name of the customer who placed the order, from dim_customers.
+
+      - name: city_name
+        description: City of the order location, from dim_locations.
+
+      - name: state_name
+        description: State or province of the order location, from dim_locations.
+
+      - name: country_name
+        description: Country of the order location, from dim_locations.
+
+      - name: credit_card_type
+        description: >
+          Credit card brand used in the order. Can be null when the order was
+          not paid with a card.
+
+      - name: sales_reason_name
+        description: >
+          Reason that led to the purchase (for example price, promotion).
+          Can be null, since not every order has a registered sales reason.
+
+      - name: sales_reason_type
+        description: >
+          Category of the sales reason (for example marketing, promotion, other).
+          Can be null when there is no sales reason.
+
+      - name: quantity
+        description: Number of units of the product in the order line.
+
+      - name: unit_price
+        description: Price of one unit of the product, before discount.
+
+      - name: total_price
+        description: Order line total before discount, calculated as round(unit_price * quantity, 2).
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+
+      - name: unit_discount
+        description: Discount applied to the line, as a fraction between 0 and 1 (0.10 = 10%).
+
+      - name: total_price_discount
+        description: >
+          Order line total after discount, calculated as
+          round(total_price * (1 - unit_discount), 2).
+        data_tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "<= total_price"

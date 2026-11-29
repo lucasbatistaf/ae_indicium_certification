@@ -18,18 +18,18 @@ models:
           - not_null
 
       - name: order_status
-        description: Order status
+        description: Order status, if null 'In process'
         data_tests:
           - accepted_values:
               arguments:
                 values: ['In process', 'Approved', 'Backordered', 'Rejected', 'Shipped', 'Cancelled']
 
       - name: credit_card_type
-        description: Person unique ID
+        description: Credit card type used for the order, if null 'No Credit Card'
         data_tests:
           - accepted_values:
               arguments:
-                values: ['ColonialVoice', 'Distinguish', 'Vista', 'SuperiorCard']
+                values: ['ColonialVoice', 'Distinguish', 'Vista', 'SuperiorCard', 'No Credit Card']
 
       - name: sales_reason_name
         description: Name of reason a person bought the product, if null 'No reason'

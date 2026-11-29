@@ -9,7 +9,7 @@ with
     source as (
         select
             `Creditcard.Creditcardid`::string as credit_card_id
-            , coalesce(`Creditcard.Cardtype`, 'No Credit Card') as credit_card_type
+            , `Creditcard.Cardtype` as credit_card_type
         from {{ source('ae_indicium', 'credit_card') }}
     )
 

@@ -30,7 +30,7 @@ select
             when he.order_status = 5 then 'Shipped'
             when he.order_status = 6 then 'Cancelled'
         end as order_status
-    , cc.credit_card_type as credit_card_type
+    , coalesce(cc.credit_card_type, 'No Credit Card') as credit_card_type
     , coalesce(hs.sales_reason_name, 'No reason') as sales_reason_name
     , coalesce(hs.sales_reason_type, 'No reason') as sales_reason_type
 from header as he
