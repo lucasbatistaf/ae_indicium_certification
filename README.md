@@ -82,10 +82,9 @@ Question 6
 - One row per Product per Order
 
 ### Identifying the dimensions
-- Order Details (SalesOrderHeader, SalesOrderDetail)
+- Order Details (SalesOrderHeader, SalesOrderDetail, SalesOrderHeaderSalesReason, SalesReason, CreditCard)
 - Products (Product)
 - Customers (Person, Store, Customer)
-- Sales (SalesOrderHeaderSalesReason, SalesReason, CreditCard)
 - Locations (Address, StateProvince, CountryRegion)
 - Dates
 
