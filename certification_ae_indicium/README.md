@@ -39,5 +39,5 @@
 | Finding (with number) | Recommended action | Metric to follow |
 |---|---|---|
 | Top 10 Customers: Roger Harui, Andrew Dixon, Reuben D'sa, Robert Vessa, Ryan Calafato, Joseph Castellucio, Kirk DeGrasse, Lindsey Camacho, Robin McGuigan, Stacey Cereghino | Create a key account plan with periodic contact | Revenue and orders of the top 10 |
-| Montain-200 Black, 42 | Plan the next campaign around it and test a smaller discount | Units under promotion, discount rate |
-| United States has the highest AOV | Concentrate sales effort and stock there | AOV by country |
+| Best selling product with promotion code: Montain-200 Black, 42 | Plan the next campaign around it and test a smaller discount | Units under promotion, discount rate |
+| United States has the highest AOV of all countries that we sell to | Concentrate sales effort and stock there | AOV by country |
